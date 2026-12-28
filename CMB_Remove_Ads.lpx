@@ -2,7 +2,7 @@
 #!desc = 移除招商银行 App 开屏广告（MarketingPage / MarketingVideo），可选关闭首页营销弹窗与悬浮窗，不影响正常银行业务
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
-#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/CMB.png
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/CMB.png
 #!date = 2026-12-28
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)

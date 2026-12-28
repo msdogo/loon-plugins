@@ -2,7 +2,7 @@
 #!desc = 强制 api.m.jd.com 回退至 HTTPS/TCP 防止 QUIC 绕过 MITM，完整清理开屏广告、悬浮挂件、营销弹窗与推广楼层（适配 Base64 新协议）
 #!author = msdogo (基于 Xitaoyou/JD-Clean-Enhanced & zbsdsb/JD_remove_ads_v2 适配)
 #!homepage = https://github.com/msdogo/loon-plugins
-#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/JD.png
 #!date = 2026-12-28
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)
