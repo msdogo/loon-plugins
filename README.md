@@ -26,8 +26,8 @@
 
 ### 百度地图去广告 · 搜索优先版（`BaiduMap_Remove_Ads.lpx`）
 
-精准拦截百度地图开屏广告接口（`ecom.map.baidu.com/ad-ops/afd/*`）、开屏素材目录（`dss0.bdstatic.com/.../tam-ogel/`）及第三方广告 SDK 域名；**不触碰 `newclient.map.baidu.com`**，避免搜索与逆地理编码卡顿（基于 `wuyunkang/BaiduMap_remove_ads` 适配）。
+拦截百度地图开屏广告接口（`afd.baidu.com`、`afdconf.baidu.com`、`ecom.map.baidu.com/ad-ops/afd/*`）、地点详情页推广横幅及聚合广告 SDK；**不触碰 `newclient.map.baidu.com`**，避免搜索与逆地理编码卡顿。
 
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/BaiduMap_Remove_Ads.lpx`
-- **说明**：使用独立 JS 脚本（`scripts/baidumap_remove_ads.js`），便于后续自行扩展新广告接口。
+- **说明**：支持独立开关控制开屏广告与地点详情页横幅，全部规则与脚本均基于实机抓包原创编写。
