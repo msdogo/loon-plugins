@@ -14,7 +14,7 @@
 
 ### 京东去广告 · QUIC 回退完整版（`JD_AdBlock_QUIC.lpx`）
 
-强制 `api.m.jd.com` 阻断 QUIC（UDP 443）并回退至标准 HTTPS/TCP，防止京东核心接口绕过 Loon 的 MITM；配合去广告脚本清理开屏广告、悬浮挂件、营销弹窗与推广楼层（适配 Base64 新协议，基于 `Xitaoyou/JD-Clean-Enhanced` 与 `zbsdsb/JD_remove_ads_v2` 适配）。
+双层防护：强制 `api.m.jd.com` 阻断 QUIC（UDP 443）并回退至标准 HTTPS/TCP，配合自托管脚本（`scripts/jd_remove_ads.js`）清理开屏、悬浮挂件、营销弹窗与推广楼层；同时在 `m.360buyimg.com` 精准拦截全屏开屏尺寸素材图（不影响商品缩略图）。
 
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/JD_AdBlock_QUIC.lpx`

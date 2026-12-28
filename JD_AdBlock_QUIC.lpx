@@ -1,6 +1,6 @@
 #!name = 京东去广告 · QUIC回退完整版
-#!desc = 强制 api.m.jd.com 回退至 HTTPS/TCP 防止 QUIC 绕过 MITM，完整清理开屏广告、悬浮挂件、营销弹窗与推广楼层（适配 Base64 新协议）
-#!author = msdogo (基于 Xitaoyou/JD-Clean-Enhanced & zbsdsb/JD_remove_ads_v2 适配)
+#!desc = 强制 api.m.jd.com 回退 HTTPS/TCP、拦截全屏开屏素材图（m.360buyimg.com），并配合自托管脚本清理开屏、浮窗、弹窗与推广楼层
+#!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/JD.png
 #!date = 2026-12-28
@@ -9,22 +9,25 @@
 #!tag = 京东,去广告
 
 [Argument]
-block_splash = switch,true,tag=过滤开屏广告,desc=清理 start/startup 开屏广告
-block_floating = switch,true,tag=过滤悬浮广告,desc=移除首页活动挂件、悬浮推广楼层
+block_splash = switch,true,tag=过滤开屏广告,desc=清理 start/startup 开屏广告数据
+block_floating = switch,true,tag=过滤悬浮广告,desc=移除首页活动挂件与悬浮楼层
 block_popup = switch,true,tag=过滤营销弹窗,desc=清理首页和我的页面推广弹层
 simplify_page = switch,true,tag=精简推广楼层,desc=移除订单、物流和我的页面营销卡片
-compact_tools = switch,false,tag=极简工具入口（可选）,desc=可能隐藏常用功能入口，默认关闭
 
 [Rule]
-# 仅针对京东主 API 阻断 QUIC（UDP 443），强制回退到 HTTPS/TCP 以便 MITM 解密
+# 仅针对京东主 API 阻断 QUIC（UDP 443），强制回退到 HTTPS/TCP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,api.m.jd.com)),REJECT
 # 防止京东 HTTPDNS 绕过域名分流
 DOMAIN,dns.jd.com,REJECT
 # 拦截京东诊断上报
 URL-REGEX,^http:\/\/\w{32}\.jddebug\.com\/diagnose\?,REJECT
 
+[Rewrite]
+# 实测抓包定位：精准拦截全屏开屏尺寸素材图，不影响商品缩略图（s714x714 / s240x240 等）
+^https?:\/\/m\.360buyimg\.com\/mobilecms\/s(?:1125x2436|1242x2688|1284x2778|1170x2532|1179x2556|1290x2796|1206x2622)_jfs\/ reject
+
 [Script]
-response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action(?:\?|$)/i then script("https://raw.githubusercontent.com/Xitaoyou/xixiduo-loon-plugins/main/scripts/jd-clean-enhanced.js", {${block_splash}, ${block_floating}, ${block_popup}, ${simplify_page}, ${compact_tools}}) with requires_body=true, timeout=15, tag="京东去广告脚本"
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action(?:\?|$)/i then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/jd_remove_ads.js", {${block_splash}, ${block_floating}, ${block_popup}, ${simplify_page}}) with requires_body=true, timeout=15, tag="京东去广告脚本"
 
 [MitM]
-hostname = api.m.jd.com
+hostname = api.m.jd.com, m.360buyimg.com
