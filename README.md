@@ -15,3 +15,11 @@
   2. 使用前请停用其他京东去广告插件，避免同接口脚本冲突。
   3. 仅针对 `api.m.jd.com` 阻断 QUIC，不影响其他 App。
   4. 启用后建议冷启动京东 2–3 次，以覆盖本地已缓存的开屏广告。
+
+### 招商银行去开屏广告（`CMB_Remove_Ads.lpx`）
+
+针对招商银行 `webappcfg.paas.cmbchina.com` 配置接口（URL 编码 JSON）精准禁用开屏广告（`MarketingPage` / `MarketingVideo`），并支持开关控制首页营销弹窗（`PopupWindow`）和悬浮挂件（`FloatWindow`），不触碰任何登录、支付与交易域名。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/CMB_Remove_Ads.lpx`
+- **说明**：启用后建议冷启动招商银行 1–2 次，覆盖本地已缓存的开屏配置即可生效。
