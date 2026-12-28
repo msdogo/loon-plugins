@@ -1,4 +1,4 @@
-#!name = 百度地图去广告 · 搜索优先版
+#!name = 百度地图去广告
 #!desc = 拦截百度地图自有开屏广告与地点详情页横幅广告；不触碰 newclient.map.baidu.com，搜索与定位零卡顿（建议配合 AdSDK_Block.lpx 使用）
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins

@@ -12,7 +12,7 @@
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/AdSDK_Block.lpx`
 - **说明**：各 App 独立去广告插件（如百度地图）已与通用 SDK 规则解耦，建议启用本插件作为通用底座。
 
-### 京东去广告 · QUIC 回退完整版（`JD_AdBlock_QUIC.lpx`）
+### 京东去广告（`JD_AdBlock_QUIC.lpx`）
 
 双层防护：强制 `api.m.jd.com` 阻断 QUIC（UDP 443）并回退至标准 HTTPS/TCP，配合自托管脚本（`scripts/jd_remove_ads.js`）清理开屏、悬浮挂件、营销弹窗与推广楼层；同时在 `m.360buyimg.com` 精准拦截全屏开屏尺寸素材图（不影响商品缩略图）。
 
@@ -32,7 +32,7 @@
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/CMB_Remove_Ads.lpx`
 - **说明**：启用后建议冷启动招商银行 1–2 次，覆盖本地已缓存的开屏配置即可生效。
 
-### 百度地图去广告 · 搜索优先版（`BaiduMap_Remove_Ads.lpx`）
+### 百度地图去广告（`BaiduMap_Remove_Ads.lpx`）
 
 拦截百度地图开屏广告接口（`afd.baidu.com`、`afdconf.baidu.com`、`ecom.map.baidu.com/ad-ops/afd/*`）、地点详情页推广横幅及聚合广告 SDK；**不触碰 `newclient.map.baidu.com`**，避免搜索与逆地理编码卡顿。
 

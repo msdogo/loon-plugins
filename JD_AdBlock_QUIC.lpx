@@ -1,4 +1,4 @@
-#!name = 京东去广告 · QUIC回退完整版
+#!name = 京东去广告
 #!desc = 强制 api.m.jd.com 回退 HTTPS/TCP、拦截全屏开屏素材图（m.360buyimg.com），并配合自托管脚本清理开屏、浮窗、弹窗与推广楼层
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
