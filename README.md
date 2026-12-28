@@ -4,6 +4,14 @@
 
 ## 插件列表
 
+### 第三方聚合广告 SDK 屏蔽（`AdSDK_Block.lpx`）
+
+通用屏蔽常见 App 内嵌的第三方聚合广告 SDK 与广告追踪域名（优比客、旺脉、瑞狮/Menta、快手联盟、广点通开屏视频、章鱼移动等），纯 `[Rule]` 规则，无需 MITM，全 App 生效。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/AdSDK_Block.lpx`
+- **说明**：各 App 独立去广告插件（如百度地图）已与通用 SDK 规则解耦，建议启用本插件作为通用底座。
+
 ### 京东去广告 · QUIC 回退完整版（`JD_AdBlock_QUIC.lpx`）
 
 强制 `api.m.jd.com` 阻断 QUIC（UDP 443）并回退至标准 HTTPS/TCP，防止京东核心接口绕过 Loon 的 MITM；配合去广告脚本清理开屏广告、悬浮挂件、营销弹窗与推广楼层（适配 Base64 新协议，基于 `Xitaoyou/JD-Clean-Enhanced` 与 `zbsdsb/JD_remove_ads_v2` 适配）。

@@ -1,0 +1,29 @@
+#!name = 第三方聚合广告 SDK 屏蔽
+#!desc = 通用屏蔽各 App 内嵌的第三方聚合广告 SDK 与广告追踪域名（纯分流规则，无需 MITM，全 App 通用）
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/AdSDK.png
+#!date = 2026-12-28
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 去广告,通用
+
+[Rule]
+# 优比客 (Ubixioe)
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+# 旺脉广告 (Adwangmai)
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+# 瑞狮 / Menta
+DOMAIN-SUFFIX,vlion.cn,REJECT
+DOMAIN-SUFFIX,advlion.com,REJECT
+# 聚合竞价 (Statisticslinks)
+DOMAIN-SUFFIX,statisticslinks.com,REJECT
+# 快手联盟
+DOMAIN-SUFFIX,adkwai.com,REJECT
+# 腾讯广点通开屏视频
+DOMAIN,adsmind.ugdtimg.com,REJECT
+# 章鱼移动
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+# 广告追踪 / 埋点
+DOMAIN,track.1b1tech.com,REJECT
+DOMAIN,sdk-track.66mobi.com,REJECT

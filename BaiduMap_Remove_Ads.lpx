@@ -1,5 +1,5 @@
 #!name = 百度地图去广告 · 搜索优先版
-#!desc = 拦截百度地图开屏广告、地点详情页横幅广告及聚合广告 SDK；不触碰 newclient.map.baidu.com，搜索与定位零卡顿
+#!desc = 拦截百度地图自有开屏广告与地点详情页横幅广告；不触碰 newclient.map.baidu.com，搜索与定位零卡顿（建议配合 AdSDK_Block.lpx 使用）
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/BaiduMap.png
@@ -16,16 +16,6 @@ block_poi_banner = switch,true,tag=过滤地点详情页广告,desc=清空地点
 # 百度开屏广告主接口与平台配置
 DOMAIN,afd.baidu.com,REJECT
 DOMAIN,afdconf.baidu.com,REJECT
-# 百度地图聚合的第三方广告 SDK（实测抓包定位）
-DOMAIN-SUFFIX,ubixioe.com,REJECT
-DOMAIN-SUFFIX,adwangmai.com,REJECT
-DOMAIN-SUFFIX,vlion.cn,REJECT
-DOMAIN-SUFFIX,advlion.com,REJECT
-DOMAIN-SUFFIX,statisticslinks.com,REJECT
-DOMAIN-SUFFIX,adkwai.com,REJECT
-DOMAIN,adsmind.ugdtimg.com,REJECT
-DOMAIN,track.1b1tech.com,REJECT
-DOMAIN,sdk-track.66mobi.com,REJECT
 
 [Script]
 response if ${url} ~= /^https?:\/\/ecom\.map\.baidu\.com(?::\d+)?\/ad-ops\/afd\/(?:entry|material_async|poi_detail_page)\/?(?:\?[^#]*)?$/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/baidumap_remove_ads.js", {${block_splash}, ${block_poi_banner}}) with requires_body=true, timeout=10, tag="百度地图去广告"
