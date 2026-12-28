@@ -46,6 +46,16 @@
 - 用 Loon 的「日志」页过滤 `pcdn`/`mcdn`，应能看到 REJECT 记录。
 - 观察路由器或系统监控中的上行带宽，正常观看时上行应接近 0。
 
+## 京东去广告 · QUIC 回退完整版（`JD_AdBlock_QUIC.lpx`）
+
+强制 `api.m.jd.com` 阻断 QUIC（UDP 443）并回退至标准 HTTPS/TCP，防止京东核心接口绕过 Loon 的 MITM；配合去广告脚本清理开屏广告、悬浮挂件、营销弹窗与推广楼层（适配 Base64 新协议，基于 `Xitaoyou/JD-Clean-Enhanced` 与 `zbsdsb/JD_remove_ads_v2` 适配）。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/JD_AdBlock_QUIC.lpx`
+- **说明**：仅针对 `api.m.jd.com` 阻断 QUIC，不影响其他 App；使用前请停用其他京东去广告插件以避免脚本冲突。
+
+---
+
 ## 许可
 
 MIT
