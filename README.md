@@ -23,3 +23,11 @@
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/CMB_Remove_Ads.lpx`
 - **说明**：启用后建议冷启动招商银行 1–2 次，覆盖本地已缓存的开屏配置即可生效。
+
+### 百度地图去广告 · 搜索优先版（`BaiduMap_Remove_Ads.lpx`）
+
+精准拦截百度地图开屏广告接口（`ecom.map.baidu.com/ad-ops/afd/*`）、开屏素材目录（`dss0.bdstatic.com/.../tam-ogel/`）及第三方广告 SDK 域名；**不触碰 `newclient.map.baidu.com`**，避免搜索与逆地理编码卡顿（基于 `wuyunkang/BaiduMap_remove_ads` 适配）。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/BaiduMap_Remove_Ads.lpx`
+- **说明**：使用独立 JS 脚本（`scripts/baidumap_remove_ads.js`），便于后续自行扩展新广告接口。
