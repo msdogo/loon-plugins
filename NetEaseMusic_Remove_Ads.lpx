@@ -9,6 +9,10 @@
 #!tag = 网易云音乐,去广告
 
 [Rule]
+AND,((DOMAIN-SUFFIX,music.163.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,music.163.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,ntes53.netease.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,ntes53.netease.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 DOMAIN,iadmusicmat.music.126.net,REJECT
 DOMAIN,iadmusicmatvideo.music.126.net,REJECT
 DOMAIN,iadmat.nosdn.127.net,REJECT
@@ -18,7 +22,8 @@ DOMAIN,httpdns.music.ntes53.netease.com,REJECT
 DOMAIN,httpdns.n.netease.com,REJECT
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/interface\d*\.music\.163\.com\/(?:x?e)?api\/ad\//i then reject(404)
+^https?:\/\/httpdns\.music\.163\.com\/ reject
+^https?:\/\/interface\d*\.music\.(?:163\.com|ntes53\.netease\.com)\/(?:x?e)?api\/ad\/ reject-dict
 
 [MitM]
-hostname = interface3.music.163.com, interface.music.163.com, interface6.music.163.com
+hostname = interface.music.163.com, interface3.music.163.com, interface6.music.163.com, interface3.music.ntes53.netease.com, interface9.music.ntes53.netease.com
