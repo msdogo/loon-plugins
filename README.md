@@ -63,3 +63,11 @@
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Meituan_Remove_Ads.lpx`
 - **说明**：支持信息流广告、直播卡片、首页推广模块 3 项独立开关。
+
+### 掌上生活去广告（`CMBLife_Remove_Ads.lpx`）
+
+基于实机抓包精准拦截掌上生活开屏广告预缓存接口（`advertiseService`）、多位置广告渲染接口（`adrender`）及广告平台素材目录（`res.cc.cmbimg.cn/fsp/File/AdPlatformPublic/`），并屏蔽埋点域名 `marsreceiver.ccd.cmbchina.com`；不触碰账单、登录与证书校验域名。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/CMBLife_Remove_Ads.lpx`
+- **说明**：纯 `[Rule]` + `[Rewrite]`，零脚本开销；启用后建议冷启动掌上生活 1–2 次观察效果。

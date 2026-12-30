@@ -1,0 +1,24 @@
+#!name = 掌上生活去广告
+#!desc = 拦截掌上生活开屏预缓存广告接口、多位置广告渲染接口与广告平台素材，屏蔽追踪埋点；不触碰账单、支付与认证域名
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/CMBLife.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 掌上生活,去广告
+
+[Rule]
+# 屏蔽掌上生活追踪埋点上报域名
+DOMAIN,marsreceiver.ccd.cmbchina.com,REJECT
+
+[Rewrite]
+# 拦截开屏广告预缓存接口
+^https?:\/\/mbasecc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/ reject
+# 拦截首页/多位置广告渲染接口（AdWork/getMultipleAdsV2 等）
+^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\. reject
+# 拦截广告平台开屏与横幅素材文件
+^https?:\/\/res\.cc\.cmbimg\.cn\/fsp\/File\/AdPlatformPublic\/ reject
+
+[MitM]
+hostname = mbasecc.bcs.cmbchina.com, intellicc.bcs.cmbchina.com, res.cc.cmbimg.cn
