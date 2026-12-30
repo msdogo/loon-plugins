@@ -1,5 +1,5 @@
 #!name = 第三方聚合广告 SDK 屏蔽
-#!desc = 通用屏蔽各 App 内嵌的第三方聚合广告 SDK 与广告追踪域名（纯分流规则，无需 MITM，全 App 通用）
+#!desc = 屏蔽各 App 中常见的第三方广告与追踪，全应用通用
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/AdSDK.png

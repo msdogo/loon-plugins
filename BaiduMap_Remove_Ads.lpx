@@ -1,5 +1,5 @@
 #!name = 百度地图去广告
-#!desc = 拦截百度地图自有开屏广告与地点详情页横幅广告；不触碰 newclient.map.baidu.com，搜索与定位零卡顿（建议配合 AdSDK_Block.lpx 使用）
+#!desc = 去除百度地图开屏广告与地点详情页横幅广告，不影响搜索与导航
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/BaiduMap.png
@@ -9,8 +9,8 @@
 #!tag = 百度地图,去广告
 
 [Argument]
-block_splash = switch,true,tag=过滤开屏广告,desc=清空 ecom.map.baidu.com 开屏广告列表并关闭展示次数
-block_poi_banner = switch,true,tag=过滤地点详情页广告,desc=清空地点详情页顶部/底部推广横幅
+block_splash = switch,true,tag=过滤开屏广告,desc=移除启动时的开屏广告
+block_poi_banner = switch,true,tag=过滤地点详情页广告,desc=移除地点详情页的推广横幅
 
 [Rule]
 # 百度开屏广告主接口与平台配置

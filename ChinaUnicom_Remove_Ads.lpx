@@ -1,5 +1,5 @@
 #!name = 中国联通去广告
-#!desc = 移除中国联通 App 开屏广告、首页弹窗、悬浮窗、服务/我的页推广广告及搜索滚动推广词，屏蔽广告埋点域名
+#!desc = 去除中国联通开屏广告、首页弹窗、悬浮窗、推广广告与搜索热词
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/ChinaUnicom.png
@@ -9,10 +9,10 @@
 #!tag = 中国联通,去广告
 
 [Argument]
-block_splash = switch,true,tag=过滤开屏广告,desc=关闭客户端开屏开关（kaiPingShowFlag / adMaxTime / tencentAdvertFlag）
-block_popup = switch,true,tag=过滤首页弹窗,desc=移除首页及活动营销弹窗
-block_marketing = switch,true,tag=过滤营销与浮窗,desc=清理服务页营销位、我的页文案广告、商城悬浮窗
-block_search_ad = switch,true,tag=过滤搜索滚动词,desc=清空搜索框滚动推广热词
+block_splash = switch,true,tag=过滤开屏广告,desc=移除启动时的开屏广告
+block_popup = switch,true,tag=过滤首页弹窗,desc=移除首页及活动弹窗
+block_marketing = switch,true,tag=过滤营销与浮窗,desc=移除服务页推广、我的页广告与商城悬浮窗
+block_search_ad = switch,true,tag=过滤搜索滚动词,desc=清空搜索框滚动推广词
 
 [Rule]
 # 屏蔽联通广告统计与用户行为回放埋点

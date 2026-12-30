@@ -1,5 +1,5 @@
 #!name = 美团去广告
-#!desc = 强制美团 Shark/QUIC 回退至标准 HTTPS，清理首页信息流 CPM 广告、直播卡片、推广弹窗与 adunion 广告素材，屏蔽广告埋点
+#!desc = 去除美团首页信息流广告、直播卡片与营销推广模块
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Meituan.png
@@ -9,9 +9,9 @@
 #!tag = 美团,去广告
 
 [Argument]
-block_feed_ad = switch,true,tag=过滤信息流广告,desc=移除首页「猜你喜欢」中的 CPM_AD / adDoubleFeedStyle 广告卡片
-block_live_card = switch,true,tag=过滤直播卡片,desc=移除首页信息流中穿插的美团直播推荐卡片
-block_home_promo = switch,true,tag=过滤首页推广模块,desc=移除首页弹窗与顶部营销推广卡片
+block_feed_ad = switch,true,tag=过滤信息流广告,desc=移除首页「猜你喜欢」中的广告卡片
+block_live_card = switch,true,tag=过滤直播卡片,desc=移除首页穿插的直播推荐卡片
+block_home_promo = switch,true,tag=过滤首页推广模块,desc=移除首页弹窗与顶部推广卡片
 
 [Rule]
 # 强制美团 Shark / QUIC 私有长连接回退至标准 HTTPS，确保 MITM 与脚本生效

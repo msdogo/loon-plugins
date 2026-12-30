@@ -1,5 +1,5 @@
 #!name = 掌上生活去广告
-#!desc = 拦截掌上生活开屏预缓存广告接口、多位置广告渲染接口与广告平台素材，屏蔽追踪埋点；不触碰账单、支付与认证域名
+#!desc = 去除掌上生活开屏广告与页面广告，不影响正常账单与支付
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/CMBLife.png

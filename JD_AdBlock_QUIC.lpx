@@ -1,5 +1,5 @@
 #!name = 京东去广告
-#!desc = 阻断京东 QUIC 与 squnit 网关强制回退 HTTPS/TCP、拦截全屏开屏素材图（360buyimg），并配合自托管脚本清理开屏、浮窗、弹窗与推广楼层
+#!desc = 去除京东开屏广告、首页悬浮挂件、营销弹窗与推广卡片
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/JD.png
@@ -9,10 +9,10 @@
 #!tag = 京东,去广告
 
 [Argument]
-block_splash = switch,true,tag=过滤开屏广告,desc=清理 start/startup 开屏广告数据
-block_floating = switch,true,tag=过滤悬浮广告,desc=移除首页活动挂件与悬浮楼层
-block_popup = switch,true,tag=过滤营销弹窗,desc=清理首页和我的页面推广弹层
-simplify_page = switch,true,tag=精简推广楼层,desc=移除订单、物流和我的页面营销卡片
+block_splash = switch,true,tag=过滤开屏广告,desc=移除启动时的开屏广告
+block_floating = switch,true,tag=过滤悬浮广告,desc=移除首页活动挂件与悬浮推广
+block_popup = switch,true,tag=过滤营销弹窗,desc=移除首页和我的页面弹窗
+simplify_page = switch,true,tag=精简推广楼层,desc=移除订单、物流和我的页面推广卡片
 
 [Rule]
 # 阻断京东及图片 CDN 的 QUIC（UDP 443），防止绕过 MITM 与重写（保留正常 TCP/HTTPS）

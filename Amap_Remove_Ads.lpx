@@ -1,5 +1,5 @@
 #!name = 高德地图去广告
-#!desc = 移除高德地图开屏广告（常规与实时 multipart 接口）、开屏素材域名、首页促销红点气泡与推广资产，不影响搜索与导航
+#!desc = 去除高德地图开屏广告、首页促销红点气泡与推广内容，不影响搜索与导航
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Amap.png
@@ -9,9 +9,9 @@
 #!tag = 高德地图,去广告
 
 [Argument]
-block_splash = switch,true,tag=过滤开屏广告,desc=清空 splash_screen 与 splash_screen_rt 开屏广告
-block_notice = switch,true,tag=过滤首页红点气泡,desc=清理首页入口的促销红点角标（如活动/双旦气泡）
-block_promote = switch,true,tag=过滤首页推广资产,desc=清空 promote/main-page/assets 推广配置
+block_splash = switch,true,tag=过滤开屏广告,desc=移除启动时的开屏广告
+block_notice = switch,true,tag=过滤首页红点气泡,desc=移除首页入口的促销红点角标
+block_promote = switch,true,tag=过滤首页推广内容,desc=移除首页推广活动模块
 
 [Rule]
 # 拦截高德开屏与广告素材专用域名
