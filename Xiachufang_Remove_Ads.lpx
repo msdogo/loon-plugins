@@ -1,0 +1,18 @@
+#!name = 下厨房去广告
+#!desc = 去除下厨房开屏广告、菜谱详情页广告、首页弹窗与横幅广告，不影响浏览菜谱与收藏
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Xiachufang.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 下厨房,去广告
+
+[Rewrite]
+^https?:\/\/track\.xiachufang\.com\/action\/ad_(?:impression|click)\.gif reject
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:api\.xiachufang\.com\/v2\/(?:ad\/(?:adcombo\/get_ads_by_delivery_id|lookup_hybrid_ad_by_slot_name|lookup_ad_by_slot_name|lookup)|homepage1810\/init_page)|www\.xiachufang\.com\/juno\/api\/v2\/ad\/query_list_v3)\.json/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/xiachufang_remove_ads.js") with requires_body=true, timeout=10, tag="下厨房去广告"
+
+[MitM]
+hostname = api.xiachufang.com, www.xiachufang.com, track.xiachufang.com

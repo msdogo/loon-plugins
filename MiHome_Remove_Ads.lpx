@@ -1,0 +1,22 @@
+#!name = 米家去广告
+#!desc = 去除米家开屏广告、首页轮播广告与我的页面商城推广横幅，不影响智能设备控制
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/MiHome.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 米家,去广告
+
+[Argument]
+remove_splash = switch,true,tag=去除开屏广告,desc=去除启动时的开屏广告
+remove_banners = switch,true,tag=去除页面推广横幅,desc=去除首页轮播广告与我的页面商城推广横幅
+
+[Rule]
+DOMAIN,stat.youpin.mi.com,REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(?:openingBanner|carousel\/banners|myTab)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/mihome_remove_ads.js", {${remove_splash}, ${remove_banners}}) with requires_body=true, timeout=10, tag="米家去广告"
+
+[MitM]
+hostname = home.mi.com

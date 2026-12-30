@@ -20,8 +20,9 @@ DOMAIN-SUFFIX,advlion.com,REJECT
 DOMAIN-SUFFIX,statisticslinks.com,REJECT
 # 快手联盟
 DOMAIN-SUFFIX,adkwai.com,REJECT
-# 腾讯广点通开屏视频
-DOMAIN,adsmind.ugdtimg.com,REJECT
+# 腾讯广点通 / 优量汇
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
 # 章鱼移动
 DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
 # 广告追踪 / 埋点

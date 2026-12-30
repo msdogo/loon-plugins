@@ -1,0 +1,25 @@
+#!name = 小米运动健康去广告
+#!desc = 去除小米运动健康页面横幅广告、运营弹窗与活动推广，不影响运动记录与设备同步
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/MiFitness.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 小米运动健康,去广告
+
+[Argument]
+remove_banner = switch,true,tag=去除页面横幅广告,desc=去除首页与各页面中的横幅广告
+remove_popup = switch,true,tag=去除运营弹窗,desc=去除启动或切换页面时的推广与限免弹窗
+remove_promo = switch,true,tag=去除活动与表盘推广,desc=去除活动推荐与表盘商城运营推广位
+
+[Rule]
+DOMAIN,tracking.miui.com,REJECT
+
+[Rewrite]
+request if ${remove_banner} == true && ${url} ~= /^https?:\/\/watch\.iot\.mi\.com\/ops\/v1\/resource\/banner_list/i then reject(404)
+request if ${remove_popup} == true && ${url} ~= /^https?:\/\/watch\.iot\.mi\.com\/ops\/v1\/(?:popup\/(?:get|user\/transformer)|mall\/watchface\/popup_limit_free)/i then reject(404)
+request if ${remove_promo} == true && ${url} ~= /^https?:\/\/watch\.iot\.mi\.com\/ops\/v1\/(?:activity\/v2\/universal\/recommend|mall\/watchface\/operation)/i then reject(404)
+
+[MitM]
+hostname = watch.iot.mi.com

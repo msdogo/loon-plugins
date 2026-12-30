@@ -20,3 +20,6 @@
 | **中国联通去广告** | 去除开屏广告、首页弹窗、悬浮窗、推广广告与搜索热词 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/ChinaUnicom_Remove_Ads.lpx` |
 | **美团去广告** | 去除首页信息流广告、直播卡片与营销推广模块 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Meituan_Remove_Ads.lpx` |
 | **智行火车票去广告** | 去除开屏广告、页面横幅广告与广告追踪，不影响购票与订单查询 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Zhixing_Remove_Ads.lpx` |
+| **米家去广告** | 去除开屏广告、首页轮播广告与我的页面商城推广横幅，不影响智能设备控制 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/MiHome_Remove_Ads.lpx` |
+| **下厨房去广告** | 去除开屏广告、菜谱详情页广告、首页弹窗与横幅广告，不影响浏览菜谱与收藏 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Xiachufang_Remove_Ads.lpx` |
+| **小米运动健康去广告** | 去除页面横幅广告、运营弹窗与活动推广，不影响运动记录与设备同步 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/MiFitness_Remove_Ads.lpx` |
