@@ -47,3 +47,11 @@
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/ChinaUnicom_Remove_Ads.lpx`
 - **说明**：支持开屏、弹窗、营销与浮窗、搜索滚动词 4 项独立开关。
+
+### 高德地图去广告（`Amap_Remove_Ads.lpx`）
+
+基于实机抓包移除高德地图常规开屏（`splash_screen`）与实时开屏（`splash_screen_rt`，完整支持 `multipart/form-data` 内嵌 JSON 解析）、广告素材域（`optimus-ads.amap.com`）、首页入口促销红点气泡与推广资产，不影响搜索与导航。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Amap_Remove_Ads.lpx`
+- **说明**：支持开屏广告、首页红点气泡、首页推广资产 3 项独立开关。
