@@ -39,3 +39,11 @@
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/BaiduMap_Remove_Ads.lpx`
 - **说明**：支持独立开关控制开屏广告与地点详情页横幅，全部规则与脚本均基于实机抓包原创编写。
+
+### 中国联通去广告（`ChinaUnicom_Remove_Ads.lpx`）
+
+基于实机抓包移除中国联通 App 开屏开关（`kaiPingShowFlag` / `adMaxTime` / `tencentAdvertFlag`）、首页及活动弹窗、服务页营销位、我的页文案广告、商城悬浮窗与搜索滚动推广词，并屏蔽 `smartad.10010.com` 与 `playback.newbuy.chinaunicom.cn` 埋点域名。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/ChinaUnicom_Remove_Ads.lpx`
+- **说明**：支持开屏、弹窗、营销与浮窗、搜索滚动词 4 项独立开关。

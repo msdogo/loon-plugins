@@ -1,0 +1,33 @@
+#!name = 中国联通去广告
+#!desc = 移除中国联通 App 开屏广告、首页弹窗、悬浮窗、服务/我的页推广广告及搜索滚动推广词，屏蔽广告埋点域名
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/ChinaUnicom.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 中国联通,去广告
+
+[Argument]
+block_splash = switch,true,tag=过滤开屏广告,desc=关闭客户端开屏开关（kaiPingShowFlag / adMaxTime / tencentAdvertFlag）
+block_popup = switch,true,tag=过滤首页弹窗,desc=移除首页及活动营销弹窗
+block_marketing = switch,true,tag=过滤营销与浮窗,desc=清理服务页营销位、我的页文案广告、商城悬浮窗
+block_search_ad = switch,true,tag=过滤搜索滚动词,desc=清空搜索框滚动推广热词
+
+[Rule]
+# 屏蔽联通广告统计与用户行为回放埋点
+DOMAIN,smartad.10010.com,REJECT
+DOMAIN,playback.newbuy.chinaunicom.cn,REJECT
+
+[Rewrite]
+# 拦截首页及充值活动弹窗 H5 与接口
+^https?:\/\/img\.client\.10010\.com\/homepopup\/ reject
+^https?:\/\/m\.client\.10010\.com\/mobileService\/activity\/homePopUpActivityNew\.htm reject-dict
+^https?:\/\/activity\.10010\.com\/activityRecharge\d+\/pop\/queryPopInfo reject-dict
+^https?:\/\/m\.client\.10010\.com\/mobileserviceNine\/api\/v1\/homeService\/getCustomerManagerWindow reject-dict
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:m\.client\.10010\.com\/(?:mobileService\/customer\/getclientconfig\.htm|clientIndex\/api\/v1\/index\/queryIndexCfig\/|video_recommend\/content\/screenSwitch|mobileserviceNine\/api\/v1\/homeService\/getServiceHomeMarketingBits|clientMyPage\/v1\/api\/copywritingAdvertisement|search_service\/search\/searchScrollWord)|m\.10010\.com\/mall-access\/query\/FlowWindowAndBanner)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/chinaunicom_remove_ads.js", {${block_splash}, ${block_popup}, ${block_marketing}, ${block_search_ad}}) with requires_body=true, timeout=10, tag="中国联通去广告"
+
+[MitM]
+hostname = m.client.10010.com, m.10010.com, img.client.10010.com, activity.10010.com
