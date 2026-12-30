@@ -1,5 +1,5 @@
 #!name = 红果短剧去广告
-#!desc = 去除红果短剧滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，并为红果国内业务域名配置直连防误代理，不碰正片 CDN 与 MITM
+#!desc = 去除红果短剧滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，通过国内 QUIC 回退 TCP 配合 SNI 嗅探拦截，保留 HTTPDNS 避免 3 秒冷启动卡顿，不碰正片 CDN 与 MITM
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Hongguo.png
@@ -10,23 +10,20 @@
 
 # 说明：
 # 1. 红果短剧核心域名启用了 SSL Pinning，不可对其开启 MITM，否则会导致视频加载失败；本插件采用纯 [Rule] 规则。
-# 2. 必须拦截 dig.bdurl.net（字节 HTTPDNS），否则广告接口会通过裸 IP + QUIC 绕过域名规则；
-#    同时放行冷启动 ads3-normal-*.zijieapi.com 以避免触发客户端 3 秒冷启动超时等待。
-# 3. 下方显式 DIRECT 规则放在广告 REJECT 规则之后，可防止国内 *.snssdk.com 被海外抖音规则误拉代理，并跳过 GeoIP 查询加速首页加载。
+# 2. 不可拦截 dig.bdurl.net（字节 HTTPDNS），否则 TTNet 冷启动会硬等 3 秒超时导致剧场列表变慢；
+#    本插件放行 dig.bdurl.net，同时通过国内 QUIC (UDP 443) REJECT-NO-DROP 强制回退 TCP/TLS，
+#    由 Loon 的 SNI 嗅探（需保持 sni-sniffing = true）精准识别并拦截裸 IP 广告连接，兼顾秒开与零弹窗。
+# 3. 显式 DIRECT 规则位于广告 REJECT 规则之后，可避免国内 *.snssdk.com 被海外抖音规则误拉代理并跳过 GeoIP 查询。
 # 4. 已知副作用：主动点击「看广告领金币 / 解锁」类激励视频时可能提示广告加载失败。
 
 [Rule]
-# === 1. 广告拦截与防 HTTPDNS 绕过（必须位于直连规则之前） ===
-DOMAIN,dig.bdurl.net,REJECT
-
-# 红果 / 番茄短剧广告视频流 CDN（实测命中 v9/v11/v26/v95-aw-reading-ad.qznovelvod.com，不碰正片 *-reading-video*）
+# === 1. 广告拦截（必须位于直连规则之前） ===
+# 红果 / 番茄短剧广告视频流 CDN（不碰正片 *-reading-video*）
 DOMAIN-WILDCARD,*-reading-ad.qznovelvod.com,REJECT
 DOMAIN-WILDCARD,*-reading-ad-*.qznovelvod.com,REJECT
 
-# 字节广告投放接口（拦截 ads5/ads6/ads9 等剧间广告接口；放行冷启动 ads3 避免 3 秒卡顿）
-DOMAIN-WILDCARD,ads5*.zijieapi.com,REJECT
-DOMAIN-WILDCARD,ads6*.zijieapi.com,REJECT
-DOMAIN-WILDCARD,ads9*.zijieapi.com,REJECT
+# 字节广告投放接口（不碰正常业务子域）
+DOMAIN-WILDCARD,ads*.zijieapi.com,REJECT
 DOMAIN-WILDCARD,ad-*.zijieapi.com,REJECT
 DOMAIN,ad.zijieapi.com,REJECT
 
@@ -48,7 +45,12 @@ DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
 # 广点通广告素材
 DOMAIN,adsmind.gdtimg.com,REJECT
 
-# === 2. 红果国内业务与封面/视频 CDN 直连加速（防被海外抖音规则误代理或等待 GeoIP） ===
+# 阻断国内 QUIC (UDP 443)，迫使 HTTPDNS 裸 IP 广告连接回退 TCP/TLS 以触发 SNI 嗅探拦截
+AND,((PROTOCOL,QUIC),(GEOIP,CN)),REJECT-NO-DROP
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(GEOIP,CN)),REJECT-NO-DROP
+
+# === 2. 红果国内业务与封面/视频 CDN 直连加速（放行 HTTPDNS 避免 3 秒超时，并防被海外抖音规则误代理） ===
+DOMAIN,dig.bdurl.net,DIRECT
 DOMAIN-SUFFIX,fqnovel.com,DIRECT
 DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
 DOMAIN-SUFFIX,fqnovelstatic.com,DIRECT
