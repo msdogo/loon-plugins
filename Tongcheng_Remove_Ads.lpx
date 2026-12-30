@@ -1,0 +1,35 @@
+#!name = 同程旅行去广告
+#!desc = 去除同程旅行开屏广告、首页/我的/领券弹窗、频道页广告位与统计追踪，不影响订票、酒店与行程查询
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Tongcheng.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 同程旅行,去广告
+
+[Argument]
+remove_splash = switch,true,tag=去除开屏广告,desc=拦截启动时的开屏广告与广告配置接口
+remove_popup = switch,true,tag=去除弹窗广告,desc=拦截首页弹窗、我的页面弹窗、顶部弹窗与领券弹窗
+remove_ad = switch,true,tag=去除频道页广告位,desc=清除机票/租车等频道页的营销角标与广告图
+
+[Rule]
+DOMAIN,vstlog.17usoft.com,REJECT
+DOMAIN,vstlog-ipv4.17usoft.com,REJECT
+DOMAIN,vstgif.17u.cn,REJECT
+DOMAIN,apmfront.17u.cn,REJECT
+DOMAIN,dune.17usoft.com,REJECT
+DOMAIN,savior.elong.com,REJECT
+
+[Rewrite]
+request if ${remove_splash} == true && ${url} ~= /^https?:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/openscreen(?:\?|$)/i then reject_dict
+request if ${remove_splash} == true && ${url} ~= /^https?:\/\/appnew\.ly\.com\/addap\/adv\//i then reject_dict
+request if ${remove_popup} == true && ${url} ~= /^https?:\/\/tcmobileapi\.17usoft\.com\/(?:appindexnew\/index\/appPopup|userextend\/member\/screenPop|messagebox\/message\/topPopMessage)(?:\?|$)/i then reject_dict
+request if ${remove_popup} == true && ${url} ~= /^https?:\/\/app\.17u\.cn\/couponking\/recoveryV2\/popInfo(?:\?|$)/i then reject_dict
+request if ${remove_ad} == true && ${url} ~= /^https?:\/\/wx\.17u\.cn\/(?:crapi\/query\/getAdImgUrlByCode|mihawkapi\/adWelfare\/getWelfare)(?:\?|$)/i then reject_dict
+
+[Script]
+response if ${remove_ad} == true && ${url} ~= /^https?:\/\/wx\.17u\.cn\/mihawkapi\/ad\/info(?:\?|$)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/tongcheng_remove_ads.js") with requires_body=true, timeout=10, tag="同程旅行去广告"
+
+[MitM]
+hostname = tcmobileapi.17usoft.com, appnew.ly.com, app.17u.cn, wx.17u.cn

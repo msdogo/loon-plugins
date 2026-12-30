@@ -1,0 +1,19 @@
+#!name = 盒马去广告
+#!desc = 去除盒马开机屏广告、首页爆屏天降弹窗与首页悬浮挂件，不影响生鲜下单、分类浏览与购物车
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Hema.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 盒马,去广告
+
+[Argument]
+remove_splash = switch,true,tag=去除开屏广告,desc=移除启动时的开机屏广告（poweron_ad）
+remove_popup = switch,true,tag=去除首页爆屏弹窗与悬浮挂件,desc=移除首页爆屏天降弹窗（explosion_screen）与首页悬浮挂件（float_channel）
+
+[Script]
+response if ${url} ~= /^https?:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.(?:querysinglepage|queryindexpage)\//i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/hema_remove_ads.js", {${remove_splash}, ${remove_popup}}) with requires_body=true, timeout=10, tag="盒马去广告"
+
+[MitM]
+hostname = acs-m.freshippo.com

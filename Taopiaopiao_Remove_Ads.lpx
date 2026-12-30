@@ -1,5 +1,5 @@
 #!name = 淘票票去广告
-#!desc = 去除淘票票开屏广告、影院列表横幅、我的页面广告与首页弹窗，不影响选座购票
+#!desc = 去除淘票票开屏广告、开屏预加载、首页悬浮横幅、影院列表横幅、我的页面广告与首页弹窗，不影响选座购票
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Taopiaopiao.png
@@ -9,7 +9,7 @@
 #!tag = 淘票票,去广告
 
 [Script]
-response if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.(?:independentadvertiseapi\.querypreloadadvlist|mtopindependentadvertiseapi\.queryadvertise|mtopitemadvertiseapi\.queryadvertise|mtopmemberapi\.getyoukuadvertise|life\.popup\.get)\//i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/taopiaopiao_remove_ads.js") with requires_body=true, timeout=10, tag="淘票票去广告"
+response if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.(?:mtopadvertiseapi\.queryloadingbanner|independentadvertiseapi\.querypreloadadv(?:list|ertise)|mtopindependentadvertiseapi\.queryadvertise|mtopitemadvertiseapi\.queryadvertise|mtopmemberapi\.getyoukuadvertise|mtopintegrationapi\.homeconfig|life\.popup\.get)\//i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/3cc1681/scripts/taopiaopiao_remove_ads.js") with requires_body=true, timeout=10, tag="淘票票去广告"
 
 [MitM]
 hostname = acs.m.taobao.com
