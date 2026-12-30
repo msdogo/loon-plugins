@@ -1,0 +1,22 @@
+#!name = 智行火车票去广告
+#!desc = 去除智行火车票开屏广告、页面横幅广告与广告追踪，不影响购票与订单查询
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Zhixing.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 智行火车票,去广告
+
+[Argument]
+remove_splash = switch,true,tag=去除开屏广告,desc=去除启动时的开屏广告
+remove_banner = switch,true,tag=去除页面横幅广告,desc=去除应用内页面横幅广告
+
+[Rule]
+DOMAIN,ma-adx.ctrip.com,REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/zhixing_remove_ads.js", {${remove_splash}, ${remove_banner}}) with requires_body=true, timeout=10, tag="智行火车票去广告"
+
+[MitM]
+hostname = m.ctrip.com

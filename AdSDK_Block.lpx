@@ -3,7 +3,7 @@
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/AdSDK.png
-#!date = 2026-12-28
+#!date = 2026-12-30
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)
 #!tag = 去广告,通用
@@ -27,3 +27,4 @@ DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
 # 广告追踪 / 埋点
 DOMAIN,track.1b1tech.com,REJECT
 DOMAIN,sdk-track.66mobi.com,REJECT
+DOMAIN,analytics.oceanengine.com,REJECT

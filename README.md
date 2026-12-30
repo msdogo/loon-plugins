@@ -19,3 +19,4 @@
 | **高德地图去广告** | 去除开屏广告、首页促销红点气泡与推广内容，不影响搜索与导航 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Amap_Remove_Ads.lpx` |
 | **中国联通去广告** | 去除开屏广告、首页弹窗、悬浮窗、推广广告与搜索热词 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/ChinaUnicom_Remove_Ads.lpx` |
 | **美团去广告** | 去除首页信息流广告、直播卡片与营销推广模块 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Meituan_Remove_Ads.lpx` |
+| **智行火车票去广告** | 去除开屏广告、页面横幅广告与广告追踪，不影响购票与订单查询 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Zhixing_Remove_Ads.lpx` |
