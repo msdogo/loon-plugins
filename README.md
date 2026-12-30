@@ -23,3 +23,10 @@
 | **米家去广告** | 去除开屏广告、首页轮播广告与我的页面商城推广横幅，不影响智能设备控制 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/MiHome_Remove_Ads.lpx` |
 | **下厨房去广告** | 去除开屏广告、菜谱详情页广告、首页弹窗与横幅广告，不影响浏览菜谱与收藏 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Xiachufang_Remove_Ads.lpx` |
 | **小米运动健康去广告** | 去除页面横幅广告、运营弹窗与活动推广，不影响运动记录与设备同步 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/MiFitness_Remove_Ads.lpx` |
+| **闲鱼去广告** | 去除首页信息流广告、活动弹窗与广告追踪，不影响浏览商品与交易 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Xianyu_Remove_Ads.lpx` |
+| **淘票票去广告** | 去除开屏广告、影院列表横幅、我的页面广告与首页弹窗，不影响选座购票 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Taopiaopiao_Remove_Ads.lpx` |
+| **大麦去广告** | 去除开屏广告、首页悬浮挂件与首页弹窗，不影响抢票与订单查询 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Damai_Remove_Ads.lpx` |
+| **酷安去广告** | 去除信息流赞助广告卡片与启动推广配置，不影响动态浏览与评论 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Coolapk_Remove_Ads.lpx` |
+| **京粉去广告** | 去除开屏广告与首页活动弹窗，不影响商品推广与收益查询 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Jingfen_Remove_Ads.lpx` |
+| **什么值得买去广告** | 去除开屏广告、首页与好价信息流广告、悬浮挂件与统计追踪，不影响刷好价与攻略 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/SMZDM_Remove_Ads.lpx` |
+| **QQ音乐去广告** | 去除开屏广告、音频贴片与页面广告，不影响听歌与歌单加载 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/QQMusic_Remove_Ads.lpx` |

@@ -1,0 +1,15 @@
+#!name = 淘票票去广告
+#!desc = 去除淘票票开屏广告、影院列表横幅、我的页面广告与首页弹窗，不影响选座购票
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Taopiaopiao.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 淘票票,去广告
+
+[Script]
+response if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.(?:independentadvertiseapi\.querypreloadadvlist|mtopindependentadvertiseapi\.queryadvertise|mtopitemadvertiseapi\.queryadvertise|mtopmemberapi\.getyoukuadvertise|life\.popup\.get)\//i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/taopiaopiao_remove_ads.js") with requires_body=true, timeout=10, tag="淘票票去广告"
+
+[MitM]
+hostname = acs.m.taobao.com

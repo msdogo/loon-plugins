@@ -1,0 +1,19 @@
+#!name = 京粉去广告
+#!desc = 去除京粉开屏广告与首页活动弹窗，不影响商品推广与收益查询
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Jingfen.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 京粉,去广告
+
+[Argument]
+remove_splash = switch,true,tag=去除开屏广告,desc=去除启动时的开屏广告
+remove_popup = switch,true,tag=去除活动弹窗,desc=去除首页启动时的活动推广弹窗
+
+[Script]
+response if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/api\?functionId=union_exhibition_bff/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/jingfen_remove_ads.js", {${remove_splash}, ${remove_popup}}) with requires_body=true, timeout=10, tag="京粉去广告"
+
+[MitM]
+hostname = api.m.jd.com

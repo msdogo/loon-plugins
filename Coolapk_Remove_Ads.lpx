@@ -1,0 +1,15 @@
+#!name = 酷安去广告
+#!desc = 去除酷安信息流赞助广告卡片与启动推广配置，不影响动态浏览与评论
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Coolapk.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 酷安,去广告
+
+[Script]
+response if ${url} ~= /^https?:\/\/api\.coolapk\.com\/v6\/(?:main\/(?:init|indexV8)|page\/dataList|feed\/detail)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/coolapk_remove_ads.js") with requires_body=true, timeout=10, tag="酷安去广告"
+
+[MitM]
+hostname = api.coolapk.com

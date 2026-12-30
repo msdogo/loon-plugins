@@ -25,6 +25,11 @@ DOMAIN-SUFFIX,gdt.qq.com,REJECT
 DOMAIN-SUFFIX,ugdtimg.com,REJECT
 # 章鱼移动
 DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+# 穿山甲 (Pangle)
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+# 灵驹广告
+DOMAIN-SUFFIX,lingjuad.com,REJECT
 # 广告追踪 / 埋点
 DOMAIN,track.1b1tech.com,REJECT
 DOMAIN,sdk-track.66mobi.com,REJECT

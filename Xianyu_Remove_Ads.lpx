@@ -1,0 +1,22 @@
+#!name = 闲鱼去广告
+#!desc = 去除闲鱼首页信息流广告、活动弹窗与广告追踪，不影响浏览商品与交易
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Xianyu.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 闲鱼,去广告
+
+[Argument]
+remove_feed = switch,true,tag=去除首页信息流广告,desc=移除首页推荐流中穿插的广告卡片
+remove_popup = switch,true,tag=去除活动弹窗,desc=去除首页启动时的活动营销弹窗
+
+[Rule]
+DOMAIN,df.tanx.com,REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.(?:idlehome\.home\.nextfresh|idle\.activity\.query)\//i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/xianyu_remove_ads.js", {${remove_feed}, ${remove_popup}}) with requires_body=true, timeout=10, tag="闲鱼去广告"
+
+[MitM]
+hostname = acs.m.goofish.com

@@ -1,0 +1,15 @@
+#!name = 大麦去广告
+#!desc = 去除大麦开屏广告、首页悬浮挂件与首页弹窗，不影响抢票与订单查询
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Damai.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 大麦,去广告
+
+[Script]
+response if ${url} ~= /^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.(?:wireless\.home\.(?:welcome|float)|mec\.popup\.get)\//i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/damai_remove_ads.js") with requires_body=true, timeout=10, tag="大麦去广告"
+
+[MitM]
+hostname = acs.m.taobao.com

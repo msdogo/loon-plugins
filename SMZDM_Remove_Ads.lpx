@@ -1,0 +1,23 @@
+#!name = 什么值得买去广告
+#!desc = 去除什么值得买开屏广告、首页与好价信息流广告、悬浮挂件与统计追踪，不影响刷好价与攻略
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/SMZDM.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 什么值得买,去广告
+
+[Argument]
+remove_splash = switch,true,tag=去除开屏广告,desc=去除启动时的开屏广告
+remove_feed = switch,true,tag=去除信息流广告,desc=移除首页与好价列表中的广告卡片和悬浮挂件
+
+[Rule]
+DOMAIN,analytics-api.smzdm.com,REJECT
+DOMAIN,shence-import.smzdm.com,REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:app-api\.smzdm\.com\/util\/loading|homepage-api\.smzdm\.com\/v3\/home|haojia-api\.smzdm\.com\/home\/list)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/smzdm_remove_ads.js", {${remove_splash}, ${remove_feed}}) with requires_body=true, timeout=10, tag="什么值得买去广告"
+
+[MitM]
+hostname = app-api.smzdm.com, homepage-api.smzdm.com, haojia-api.smzdm.com
