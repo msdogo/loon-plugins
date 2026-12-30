@@ -328,9 +328,22 @@
   var changed = false;
 
   if (/\/(?:x?e)?api\/ad\//i.test(url)) {
-    obj = { code: 200, data: [] };
-    changed = true;
-  } else if (removeBanner && /\/eapi\/link\/page\/rcmd\/resource\/show/i.test(url)) {
+    if (Array.isArray(obj.ads) && obj.ads.length > 0) {
+      obj.ads = [];
+      changed = true;
+    } else if (obj.ads && typeof obj.ads === "object" && Object.keys(obj.ads).length > 0) {
+      obj.ads = {};
+      changed = true;
+    }
+    if (Array.isArray(obj.data) && obj.data.length > 0) {
+      obj.data = [];
+      changed = true;
+    }
+    if (typeof obj.prefetchInfo === "string" && obj.prefetchInfo) {
+      obj.prefetchInfo = "";
+      changed = true;
+    }
+  } else if (removeBanner && /\/(?:x?e)?api\/link\/page\/rcmd\//i.test(url)) {
     if (obj.data && Array.isArray(obj.data.blocks)) {
       var before = obj.data.blocks.length;
       obj.data.blocks = obj.data.blocks.filter(function (b) {
