@@ -4,7 +4,8 @@
  */
 (function () {
   var url = ($request && $request.url) || "";
-  var bodyBytes = $response && $response.bodyBytes;
+  var hasBodyBytes = !!($response && $response.bodyBytes);
+  var bodyBytes = $response && ($response.bodyBytes || ($response.body instanceof Uint8Array ? $response.body : null));
   if (!bodyBytes || bodyBytes.length < 16 || (bodyBytes.length & 15) !== 0) {
     return $done({});
   }
@@ -354,5 +355,5 @@
   var outRaw = utf8Encode(JSON.stringify(obj));
   var outPlain = wasGzip ? gzipStore(outRaw) : outRaw;
   var outEnc = eapiEncrypt(outPlain);
-  return $done({ bodyBytes: outEnc });
+  return $done(hasBodyBytes ? { bodyBytes: outEnc } : { body: outEnc });
 })();
