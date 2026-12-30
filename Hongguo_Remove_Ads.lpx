@@ -1,5 +1,5 @@
 #!name = 红果短剧去广告
-#!desc = 去除红果短剧滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，不碰正片 CDN 与 MITM
+#!desc = 去除红果短剧滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，并为红果国内业务域名配置直连防误代理，不碰正片 CDN 与 MITM
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Hongguo.png
@@ -9,31 +9,33 @@
 #!tag = 红果短剧,去广告
 
 # 说明：
-# 1. 红果短剧核心域名（fqnovel.com / qznovelvod.com / zijieapi.com 等）启用了 SSL Pinning，
-#    不可对其开启 MITM，否则会导致视频加载失败；本插件采用纯 [Rule] 规则拦截，稳定且零误伤。
-# 2. 仅精准拦截广告视频流、字节广告投放接口、广告素材域名与 HTTPDNS，不影响正片 CDN（*-reading-video*.qznovelvod.com）
-#    与封面图（*-novel*.byteimg.com）。
-# 3. 已知副作用：主动点击「看广告领金币 / 解锁」类激励视频时可能提示广告加载失败。
+# 1. 红果短剧核心域名启用了 SSL Pinning，不可对其开启 MITM，否则会导致视频加载失败；本插件采用纯 [Rule] 规则。
+# 2. 必须拦截 dig.bdurl.net（字节 HTTPDNS），否则广告接口会通过裸 IP + QUIC 绕过域名规则；
+#    同时放行冷启动 ads3-normal-*.zijieapi.com 以避免触发客户端 3 秒冷启动超时等待。
+# 3. 下方显式 DIRECT 规则放在广告 REJECT 规则之后，可防止国内 *.snssdk.com 被海外抖音规则误拉代理，并跳过 GeoIP 查询加速首页加载。
+# 4. 已知副作用：主动点击「看广告领金币 / 解锁」类激励视频时可能提示广告加载失败。
 
 [Rule]
-# 防止字节 HTTPDNS 绕过域名分流（实测会直接下发 IP 绕过域名拦截规则）
+# === 1. 广告拦截与防 HTTPDNS 绕过（必须位于直连规则之前） ===
 DOMAIN,dig.bdurl.net,REJECT
 
-# 红果 / 番茄短剧广告视频流 CDN（实测剧间全屏弹窗触发 v9/v11-reading-ad.qznovelvod.com，不碰正片 *-reading-video*）
+# 红果 / 番茄短剧广告视频流 CDN（实测命中 v9/v11/v26/v95-aw-reading-ad.qznovelvod.com，不碰正片 *-reading-video*）
 DOMAIN-WILDCARD,*-reading-ad.qznovelvod.com,REJECT
 DOMAIN-WILDCARD,*-reading-ad-*.qznovelvod.com,REJECT
 
-# 字节广告投放接口（实测命中 ads3/ads5-normal-lf.zijieapi.com，通配覆盖多机房节点，不碰正常业务子域）
-DOMAIN-WILDCARD,ads*.zijieapi.com,REJECT
+# 字节广告投放接口（拦截 ads5/ads6/ads9 等剧间广告接口；放行冷启动 ads3 避免 3 秒卡顿）
+DOMAIN-WILDCARD,ads5*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,ads6*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,ads9*.zijieapi.com,REJECT
 DOMAIN-WILDCARD,ad-*.zijieapi.com,REJECT
 DOMAIN,ad.zijieapi.com,REJECT
 
-# 字节广告素材图片与广告追踪（实测命中 p3-ad-sign.byteimg.com、tr.byteurl.cn，不碰 *-novel*.byteimg.com 封面图）
+# 字节广告素材图片与广告追踪（不碰 *-novel*.byteimg.com 封面图）
 DOMAIN-WILDCARD,*-ad-sign.byteimg.com,REJECT
 DOMAIN-WILDCARD,*-mgsdk-sign.byteimg.com,REJECT
 DOMAIN,tr.byteurl.cn,REJECT
 
-# 穿山甲 / GroMore / Pangle 广告 SDK 与广告素材 CDN（实测命中 pangolin-dsp-toutiao.com 与 pglstatp-toutiao.com）
+# 穿山甲 / GroMore / Pangle 广告 SDK 与素材 CDN
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
@@ -43,5 +45,30 @@ DOMAIN-SUFFIX,pangle.io,REJECT
 DOMAIN-SUFFIX,ad.pangle.cn,REJECT
 DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
 
-# 广点通广告素材（实测出现 adsmind.gdtimg.com）
+# 广点通广告素材
 DOMAIN,adsmind.gdtimg.com,REJECT
+
+# === 2. 红果国内业务与封面/视频 CDN 直连加速（防被海外抖音规则误代理或等待 GeoIP） ===
+DOMAIN-SUFFIX,fqnovel.com,DIRECT
+DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+DOMAIN-SUFFIX,fqnovelstatic.com,DIRECT
+DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+DOMAIN-SUFFIX,zijieapi.com,DIRECT
+DOMAIN-SUFFIX,byteimg.com,DIRECT
+DOMAIN-SUFFIX,douyinpic.com,DIRECT
+DOMAIN-SUFFIX,ecombdimg.com,DIRECT
+DOMAIN-SUFFIX,ecombdapi.com,DIRECT
+DOMAIN-SUFFIX,bytegecko.com,DIRECT
+DOMAIN-SUFFIX,vegslb.com,DIRECT
+DOMAIN-SUFFIX,bdcgslb.com,DIRECT
+DOMAIN,reading.snssdk.com,DIRECT
+DOMAIN,i.snssdk.com,DIRECT
+DOMAIN,is.snssdk.com,DIRECT
+DOMAIN,ichannel.snssdk.com,DIRECT
+DOMAIN,aweme.snssdk.com,DIRECT
+DOMAIN,effect.snssdk.com,DIRECT
+DOMAIN,tp-pay.snssdk.com,DIRECT
+DOMAIN,vas.snssdk.com,DIRECT
+DOMAIN,vas-lf-x.snssdk.com,DIRECT
+DOMAIN,tnc3-bjlgy.snssdk.com,DIRECT
+DOMAIN,abtest-ch.snssdk.com,DIRECT
