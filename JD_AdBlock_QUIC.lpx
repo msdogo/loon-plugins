@@ -15,14 +15,11 @@ block_popup = switch,true,tag=过滤营销弹窗,desc=清理首页和我的页�
 simplify_page = switch,true,tag=精简推广楼层,desc=移除订单、物流和我的页面营销卡片
 
 [Rule]
-# 阻断京东及图片 CDN 的 QUIC（UDP 443），防止绕过 MITM 与重写
+# 阻断京东及图片 CDN 的 QUIC（UDP 443），防止绕过 MITM 与重写（保留正常 TCP/HTTPS）
 AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN-SUFFIX,360buyimg.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,360buyimg.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-# 阻断京东自研 S-QUIC 网关，强制回退至标准 api.m.jd.com HTTPS 以便脚本清空本地开屏缓存
-DOMAIN,squnit-api.m.jd.com,REJECT
-DOMAIN,squnit-api-ai.jd.com,REJECT
 # 防止京东 HTTPDNS 绕过域名分流
 DOMAIN,dns.jd.com,REJECT
 # 拦截京东诊断上报
