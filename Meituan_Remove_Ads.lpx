@@ -1,0 +1,45 @@
+#!name = 美团去广告
+#!desc = 强制美团 Shark/QUIC 回退至标准 HTTPS，清理首页信息流 CPM 广告、直播卡片、推广弹窗与 adunion 广告素材，屏蔽广告埋点
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Meituan.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 美团,去广告
+
+[Argument]
+block_feed_ad = switch,true,tag=过滤信息流广告,desc=移除首页「猜你喜欢」中的 CPM_AD / adDoubleFeedStyle 广告卡片
+block_live_card = switch,true,tag=过滤直播卡片,desc=移除首页信息流中穿插的美团直播推荐卡片
+block_home_promo = switch,true,tag=过滤首页推广模块,desc=移除首页弹窗与顶部营销推广卡片
+
+[Rule]
+# 强制美团 Shark / QUIC 私有长连接回退至标准 HTTPS，确保 MITM 与脚本生效
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,shark)),REJECT
+DOMAIN,dxlvs.meituan.com,REJECT
+DOMAIN,gaea.meituan.com,REJECT
+DOMAIN,mop.meituan.com,REJECT
+# 防止美团 HTTPDNS 绕过规则
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdnsvip.meituan.com,REJECT
+DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+# 屏蔽高频广告/行为埋点域名
+DOMAIN,lx0.meituan.com,REJECT
+DOMAIN,dreport.meituan.net,REJECT
+DOMAIN,report.meituan.com,REJECT
+
+[Rewrite]
+# 拦截美团广告联盟素材图（adunion）
+^https?:\/\/(?:p0|p1|img)\.meituan\.net\/adunion\/ reject
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:feedguess\.meituan\.com\/group\/v\d+\/recommend\/homepage\/|apimobile\.meituan\.com\/aggroup\/homepage\/display)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/meituan_remove_ads.js", {${block_feed_ad}, ${block_live_card}, ${block_home_promo}}) with requires_body=true, timeout=10, tag="美团去广告"
+
+[MitM]
+hostname = feedguess.meituan.com, apimobile.meituan.com, p0.meituan.net, p1.meituan.net, img.meituan.net

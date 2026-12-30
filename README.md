@@ -55,3 +55,11 @@
 - **URL 导入**：  
   `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Amap_Remove_Ads.lpx`
 - **说明**：支持开屏广告、首页红点气泡、首页推广资产 3 项独立开关。
+
+### 美团去广告（`Meituan_Remove_Ads.lpx`）
+
+强制美团 Shark / QUIC 私有长连接回退至标准 HTTPS，清理首页「猜你喜欢」信息流中的 `CPM_AD` / `adDoubleFeedStyle` 广告与美团直播卡片、首页营销推广模块及 `adunion` 广告素材，并屏蔽 HTTPDNS 与高频埋点域名。
+
+- **URL 导入**：  
+  `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Meituan_Remove_Ads.lpx`
+- **说明**：支持信息流广告、直播卡片、首页推广模块 3 项独立开关。
