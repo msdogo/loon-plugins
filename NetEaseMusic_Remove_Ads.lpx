@@ -1,0 +1,24 @@
+#!name = 网易云音乐去广告
+#!desc = 去除网易云音乐开屏广告、页面广告与广告素材加载，不影响听歌与歌单同步
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/NetEaseMusic.png
+#!date = 2026-12-30
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 网易云音乐,去广告
+
+[Rule]
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+DOMAIN,httpdns.music.ntes53.netease.com,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/interface\d*\.music\.163\.com\/(?:x?e)?api\/ad\//i then reject(404)
+
+[MitM]
+hostname = interface3.music.163.com, interface.music.163.com, interface6.music.163.com

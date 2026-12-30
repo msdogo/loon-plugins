@@ -30,3 +30,4 @@
 | **京粉去广告** | 去除开屏广告与首页活动弹窗，不影响商品推广与收益查询 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Jingfen_Remove_Ads.lpx` |
 | **什么值得买去广告** | 去除开屏广告、首页与好价信息流广告、悬浮挂件与统计追踪，不影响刷好价与攻略 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/SMZDM_Remove_Ads.lpx` |
 | **QQ音乐去广告** | 去除开屏广告、音频贴片与页面广告，不影响听歌与歌单加载 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/QQMusic_Remove_Ads.lpx` |
+| **网易云音乐去广告** | 去除开屏广告、页面广告与广告素材加载，不影响听歌与歌单同步 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/NetEaseMusic_Remove_Ads.lpx` |
