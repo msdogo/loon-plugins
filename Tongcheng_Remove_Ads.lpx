@@ -22,11 +22,11 @@ DOMAIN,dune.17usoft.com,REJECT
 DOMAIN,savior.elong.com,REJECT
 
 [Rewrite]
-request if ${remove_splash} == true && ${url} ~= /^https?:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/openscreen(?:\?|$)/i then reject_dict
-request if ${remove_splash} == true && ${url} ~= /^https?:\/\/appnew\.ly\.com\/addap\/adv\//i then reject_dict
-request if ${remove_popup} == true && ${url} ~= /^https?:\/\/tcmobileapi\.17usoft\.com\/(?:appindexnew\/index\/appPopup|userextend\/member\/screenPop|messagebox\/message\/topPopMessage)(?:\?|$)/i then reject_dict
-request if ${remove_popup} == true && ${url} ~= /^https?:\/\/app\.17u\.cn\/couponking\/recoveryV2\/popInfo(?:\?|$)/i then reject_dict
-request if ${remove_ad} == true && ${url} ~= /^https?:\/\/wx\.17u\.cn\/(?:crapi\/query\/getAdImgUrlByCode|mihawkapi\/adWelfare\/getWelfare)(?:\?|$)/i then reject_dict
+request if ${remove_splash} == true && ${url} ~= /^https?:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/openscreen(?:\?|$)/i then reject(404)
+request if ${remove_splash} == true && ${url} ~= /^https?:\/\/appnew\.ly\.com\/addap\/adv\//i then reject(404)
+request if ${remove_popup} == true && ${url} ~= /^https?:\/\/tcmobileapi\.17usoft\.com\/(?:appindexnew\/index\/appPopup|userextend\/member\/screenPop|messagebox\/message\/topPopMessage)(?:\?|$)/i then reject(404)
+request if ${remove_popup} == true && ${url} ~= /^https?:\/\/app\.17u\.cn\/couponking\/recoveryV2\/popInfo(?:\?|$)/i then reject(404)
+request if ${remove_ad} == true && ${url} ~= /^https?:\/\/wx\.17u\.cn\/(?:crapi\/query\/getAdImgUrlByCode|mihawkapi\/adWelfare\/getWelfare)(?:\?|$)/i then reject(404)
 
 [Script]
 response if ${remove_ad} == true && ${url} ~= /^https?:\/\/wx\.17u\.cn\/mihawkapi\/ad\/info(?:\?|$)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/tongcheng_remove_ads.js") with requires_body=true, timeout=10, tag="同程旅行去广告"
