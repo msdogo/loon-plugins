@@ -1,5 +1,5 @@
 #!name = 什么值得买去广告
-#!desc = 去除什么值得买开屏广告、首页与好价信息流广告、悬浮挂件与统计追踪，不影响刷好价与攻略
+#!desc = 去除什么值得买开屏广告、首页弹窗与浮层、悬浮挂件、信息流及横幅广告与统计追踪，不影响刷好价与攻略
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/SMZDM.png
@@ -9,15 +9,19 @@
 #!tag = 什么值得买,去广告
 
 [Argument]
-remove_splash = switch,true,tag=去除开屏广告,desc=去除启动时的开屏广告
-remove_feed = switch,true,tag=去除信息流广告,desc=移除首页与好价列表中的广告卡片和悬浮挂件
+remove_splash = switch,true,tag=去除开屏广告,desc=去除启动时的开屏广告并失效本地开屏缓存
+remove_popup = switch,true,tag=去除首页弹窗与悬浮挂件,desc=移除首页浮层弹窗广告、推送弹窗与活动悬浮动图挂件
+remove_feed = switch,true,tag=去除信息流与横幅广告,desc=移除首页与好价列表中的广告卡片和商业轮播广告
 
 [Rule]
 DOMAIN,analytics-api.smzdm.com,REJECT
+DOMAIN,analytics-api-01.smzdm.com,REJECT
 DOMAIN,shence-import.smzdm.com,REJECT
+DOMAIN,adx-api.zdmimg.com,REJECT
+DOMAIN,aaid.uyunad.com,REJECT
 
 [Script]
-response if ${url} ~= /^https?:\/\/(?:app-api\.smzdm\.com\/util\/loading|homepage-api\.smzdm\.com\/v3\/home|haojia-api\.smzdm\.com\/home\/list)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/smzdm_remove_ads.js", {${remove_splash}, ${remove_feed}}) with requires_body=true, timeout=10, tag="什么值得买去广告"
+response if ${url} ~= /^https?:\/\/(?:app-api\.smzdm\.com\/util\/(?:loading|update)|homepage-api\.smzdm\.com\/v3\/home|haojia-api\.smzdm\.com\/home\/list)/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/869f43d/scripts/smzdm_remove_ads.js", {${remove_splash}, ${remove_popup}, ${remove_feed}}) with requires_body=true, timeout=10, tag="什么值得买去广告"
 
 [MitM]
 hostname = app-api.smzdm.com, homepage-api.smzdm.com, haojia-api.smzdm.com
