@@ -1,0 +1,20 @@
+#!name = 拼多多界面精简
+#!desc = 去除拼多多底部「多多视频」栏与「多多果园」入口，可选移除底部领券/大促栏，不影响正常购物与订单查询
+#!author = msdogo
+#!homepage = https://github.com/msdogo/loon-plugins
+#!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Pinduoduo.png
+#!date = 2026-12-31
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!tag = 拼多多,去广告
+
+[Argument]
+remove_video_tab = switch,true,tag=去除底部多多视频栏,desc=移除底部导航栏中的多多视频入口
+remove_orchard = switch,true,tag=去除多多果园,desc=移除首页与底部导航栏中的多多果园入口
+remove_coupon_tab = switch,false,tag=去除底部领券栏,desc=移除底部导航栏中的点我领券或活动入口
+
+[Script]
+response if ${url} ~= /^https?:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub/i && ${response.status} == 200 then script("https://raw.githubusercontent.com/msdogo/loon-plugins/main/scripts/pinduoduo_remove_ads.js", {${remove_video_tab}, ${remove_orchard}, ${remove_coupon_tab}}) with requires_body=true, timeout=10, tag="拼多多界面精简"
+
+[MitM]
+hostname = api.pinduoduo.com

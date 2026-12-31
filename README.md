@@ -34,3 +34,4 @@
 | **红果短剧去广告** | 去除滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，不碰正片 CDN 与 MITM | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Hongguo_Remove_Ads.lpx` |
 | **盒马去广告** | 去除开机屏广告、首页爆屏天降弹窗与首页悬浮挂件，不影响下单与购物车 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Hema_Remove_Ads.lpx` |
 | **同程旅行去广告** | 去除开屏广告、首页与我的页面弹窗、频道页广告位与统计追踪，不影响订票与行程 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Tongcheng_Remove_Ads.lpx` |
+| **拼多多界面精简** | 去除底部「多多视频」栏与「多多果园」入口，可选移除底部领券栏，不影响正常购物与订单查询 | `https://raw.githubusercontent.com/msdogo/loon-plugins/main/Pinduoduo_Remove_Ads.lpx` |
