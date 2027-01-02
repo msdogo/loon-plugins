@@ -1,9 +1,9 @@
 #!name = 红果短剧去广告
-#!desc = 去除红果短剧滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，通过国内 QUIC 回退 TCP 配合 SNI 嗅探拦截，保留 HTTPDNS 避免 3 秒冷启动卡顿，不碰正片 CDN 与 MITM
+#!desc = 去除红果短剧滑动剧间全屏弹出广告、字节广告接口与穿山甲广告素材，白名单放行百度地图/苹果/微信/豆包等 QUIC 后将其余国内 QUIC 回退 TCP 配合 SNI 嗅探拦截，保留 HTTPDNS 避免 3 秒冷启动卡顿，不碰正片 CDN 与 MITM
 #!author = msdogo
 #!homepage = https://github.com/msdogo/loon-plugins
 #!icon = https://raw.githubusercontent.com/msdogo/loon-plugins/main/icons/Hongguo.png
-#!date = 2026-12-30
+#!date = 2027-01-02
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)
 #!tag = 红果短剧,去广告
@@ -11,10 +11,12 @@
 # 说明：
 # 1. 红果短剧核心域名启用了 SSL Pinning，不可对其开启 MITM，否则会导致视频加载失败；本插件采用纯 [Rule] 规则。
 # 2. 不可拦截 dig.bdurl.net（字节 HTTPDNS），否则 TTNet 冷启动会硬等 3 秒超时导致剧场列表变慢；
-#    本插件放行 dig.bdurl.net，同时通过国内 QUIC (UDP 443) REJECT-NO-DROP 强制回退 TCP/TLS，
-#    由 Loon 的 SNI 嗅探（需保持 sni-sniffing = true）精准识别并拦截裸 IP 广告连接，兼顾秒开与零弹窗。
+#    本插件放行 dig.bdurl.net，同时通过白名单放行百度地图/苹果/微信/豆包等常用 QUIC 后，
+#    将其余国内 QUIC (UDP 443) 回退 TCP/TLS，由 Loon SNI 嗅探（需保持 sni-sniffing = true）拦截裸 IP 广告连接。
 # 3. 显式 DIRECT 规则位于广告 REJECT 规则之后，可避免国内 *.snssdk.com 被海外抖音规则误拉代理并跳过 GeoIP 查询。
-# 4. 已知副作用：主动点击「看广告领金币 / 解锁」类激励视频时可能提示广告加载失败。
+# 4. 已知限制与副作用：
+#    - 剧集流内嵌的广告占位卡片因核心域名 SSL Pinning 无法移除，滑动经过时会显示黑屏占位（无画面无声音），直接划过即可。
+#    - 主动点击「看广告领金币 / 解锁」类激励视频时可能提示广告加载失败。
 
 [Rule]
 # === 1. 广告拦截（必须位于直连规则之前） ===
@@ -45,11 +47,29 @@ DOMAIN-SUFFIX,ad.pangolin.cn,REJECT
 # 广点通广告素材
 DOMAIN,adsmind.gdtimg.com,REJECT
 
-# 阻断国内 QUIC (UDP 443)，迫使 HTTPDNS 裸 IP 广告连接回退 TCP/TLS 以触发 SNI 嗅探拦截
+# === 2. 放行非红果的国内 QUIC（避免误伤百度地图搜索、苹果服务、微信与豆包输入法） ===
+AND,((DOMAIN-SUFFIX,baidu.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,baidu.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,apple.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,apple.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,icloud.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,icloud.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,qq.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,qq.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,qq.com.cn),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,qq.com.cn),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,wxgateway.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,wxgateway.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,wechat.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,wechat.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+AND,((DOMAIN-SUFFIX,doubao.com),(PROTOCOL,QUIC)),DIRECT
+AND,((DOMAIN-SUFFIX,doubao.com),(PROTOCOL,UDP),(DEST-PORT,443)),DIRECT
+
+# === 3. 其余国内 QUIC (UDP 443) 回退 TCP/TLS 以触发 SNI 嗅探拦截裸 IP 广告请求 ===
 AND,((PROTOCOL,QUIC),(GEOIP,CN)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(GEOIP,CN)),REJECT-NO-DROP
 
-# === 2. 红果国内业务与封面/视频 CDN 直连加速（放行 HTTPDNS 避免 3 秒超时，并防被海外抖音规则误代理） ===
+# === 4. 红果国内业务与封面/视频 CDN 直连加速（放行 HTTPDNS 避免 3 秒超时，并防被海外抖音规则误代理） ===
 DOMAIN,dig.bdurl.net,DIRECT
 DOMAIN-SUFFIX,fqnovel.com,DIRECT
 DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
